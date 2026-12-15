@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>DH Attendance</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a4c9c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,6 +16,7 @@
 html,body{margin:0;height:100%;background:#0a4c9c;overflow:hidden;position:fixed;inset:0;width:100%;overscroll-behavior:none}
 iframe{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;border:0;background:#fff;opacity:0;transition:opacity .25s}
 iframe.on{opacity:1}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
@@ -25,6 +26,10 @@ iframe.on{opacity:1}
 /* ===== ដាក់ link /exec របស់ Apps Script Web App នៅទីនេះ ===== */
 var APP_URL = 'https://script.google.com/macros/s/AKfycbxgF5FfSN6n4zVjAhnpOwgzVqSD-YVVdzkvNy8-5APVXzt244IC1tu9V4ViAL2QaHRQsA/exec';
 /* ================================================================ */
+/* ដូច native app: មិនឲ្យ pinch / double-tap / Ctrl+wheel zoom */
+['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
 var f=document.getElementById('app');
 /* iOS: ពេលបើក keyboard ទំព័រអាចរអិលឡើងលើ (ក្បាលទំព័រលិចក្រោម status bar, ខាងក្រោមឃើញពណ៌ខៀវ) → ទាញត្រឡប់ទីតាំងដើម */
 function snap(){if(window.scrollY||window.scrollX)window.scrollTo(0,0);var h=(window.visualViewport&&window.visualViewport.offsetTop)||0;if(h)window.scrollTo(0,0)}
